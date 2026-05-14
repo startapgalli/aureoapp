@@ -58,6 +58,31 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 
 Requiere Blender 3.0+ instalado y accesible via `blender` en PATH.
 
+### Test rápido (sin modelo propio)
+
+```bash
+# 1. Generar modelo de prueba (un auto simplificado)
+blender --background --python scripts/create_test_blend.py
+# → crea output/test_model.blend
+
+# 2. Correr simulación de viento
+WIND_SPEED=8.5 WIND_DIRECTION=135 AIR_DENSITY=1.204 blender -b output/test_model.blend -P scripts/simulate_wind.py
+# → renderiza frames en output/
+```
+
+### Desde el agente
+
+```
+run_blender_simulation(generate_test: true, wind_speed_ms: 8.5, wind_direction_deg: 135)
+```
+
+## Scripts Disponibles
+
+| Script | Propósito |
+|--------|-----------|
+| `scripts/create_test_blend.py` | Genera .blend con vehículo + viento + cámara |
+| `scripts/simulate_wind.py` | Lee WIND_SPEED, WIND_DIRECTION, AIR_DENSITY del env y renderiza |
+
 ## Uso
 
 1. `load aerodynamic-engineering` — carga la skill
