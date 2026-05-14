@@ -1,0 +1,12 @@
+{
+  "name": "aureoapp",
+  "version": "1.0.0",
+  "description": "Aerodynamic Engineering Simulation Platform",
+  "private": true,
+  "scripts": {
+    "setup": "npm install"
+  },
+  "dependencies": {
+    "@opencode-ai/plugin": "latest"
+  }
+}

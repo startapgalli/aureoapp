@@ -1,0 +1,9 @@
+{
+  "name": "aureoapp-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Custom OpenCode tools for aerodynamic engineering",
+  "dependencies": {
+    "@opencode-ai/plugin": "latest"
+  }
+}
